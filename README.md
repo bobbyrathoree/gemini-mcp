@@ -36,37 +36,38 @@ MCP server that wraps the [Gemini CLI](https://github.com/google-gemini/gemini-c
 ### Install
 
 ```bash
-git clone <repo-url> && cd gemini-mcp
+git clone https://github.com/bobbyrathoree/gemini-mcp.git && cd gemini-mcp
 npm install
 npm run build
 ```
 
 ### Add to Claude Code
 
-Add to your MCP config (`.claude/claude_mcp_config.json` or via `/mcp`):
+```bash
+claude mcp add --scope user gemini node /path/to/gemini-mcp/dist/index.js
+```
+
+Or add to `~/.claude.json` under `mcpServers`:
 
 ```json
 {
   "gemini": {
+    "type": "stdio",
     "command": "node",
-    "args": ["/path/to/gemini-mcp/dist/index.js"]
+    "args": ["/path/to/gemini-mcp/dist/index.js"],
+    "env": {}
   }
 }
 ```
 
-### Add to Gemini CLI
+### Add to Codex CLI
 
-Add to `~/.gemini/settings.json`:
+Add to `~/.codex/config.toml`:
 
-```json
-{
-  "mcpServers": {
-    "gemini-mcp": {
-      "command": "node",
-      "args": ["/path/to/gemini-mcp/dist/index.js"]
-    }
-  }
-}
+```toml
+[mcp_servers.gemini]
+command = "node"
+args = ["/path/to/gemini-mcp/dist/index.js"]
 ```
 
 ## Tools
